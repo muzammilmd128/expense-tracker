@@ -1,47 +1,31 @@
-import { useState } from 'react'
-import './App.css'
-
-/**
- * Expense Tracker - Frontend Starter
- *
- * Next steps (we will implement together):
- * - Auth pages (Login / Register)
- * - Protected routes
- * - Dashboard, Expenses, Groups pages
- * - Axios API client pointing to http://localhost:8080
- */
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import ProtectedRoute from './components/ProtectedRoute';
+import { useAuth } from './context/AuthContext';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { user } = useAuth();
 
   return (
-    <div className="app">
-      <header>
-        <h1>Expense Tracker</h1>
-        <p>Splitwise-lite • React + Spring Boot</p>
-      </header>
+    <Routes>
+      <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
+      <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
+      
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
 
-      <main>
-        <section className="card">
-          <h2>Project Status</h2>
-          <p>Frontend scaffold is ready.</p>
-          <p>Backend entities &amp; H2 config are ready.</p>
-          <p>Next: Authentication (JWT) + real pages.</p>
-        </section>
-
-        <section className="card">
-          <p>Vite + React is working</p>
-          <button onClick={() => setCount((c) => c + 1)}>
-            count is {count}
-          </button>
-        </section>
-      </main>
-
-      <footer>
-        <small>Personal full-stack project</small>
-      </footer>
-    </div>
-  )
+      {/* Default redirect */}
+      <Route path="*" element={<Navigate to={user ? "/dashboard" : "/login"} />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
