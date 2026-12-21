@@ -13,7 +13,7 @@ This repository contains the project structure and initial setup discussed so fa
 - Entities defined: User, Category, Expense, ExpenseGroup, GroupMember
 - H2 console enabled for easy database inspection
 
-**Next steps** (we will continue together):
+**steps** :
 1. JWT Authentication (Register / Login)
 2. Repositories + Services + Controllers
 3. Frontend Auth pages + protected routes
@@ -28,7 +28,7 @@ This repository contains the project structure and initial setup discussed so fa
 |-----------|-------------------------------------|
 | Frontend  | React + Vite + React Router + Axios |
 | Backend   | Spring Boot 3, Spring Security, JWT |
-| Database  | H2 (dev) → can switch to PostgreSQL later |
+| Database  | H2 (dev) → switch to PostgreSQL later |
 | Build     | Maven (backend), npm (frontend)     |
 
 ## Project Structure
@@ -66,7 +66,7 @@ mvn spring-boot:run
 - H2 Console: http://localhost:8080/h2-console
   - JDBC URL: `jdbc:h2:mem:expense_db`
   - Username: `sa`
-  - Password: (leave empty)
+  - Password: 
 
 ### Frontend
 ```bash
@@ -78,6 +78,6 @@ Usually opens at http://localhost:5173
 
 ## Author Notes
 
-This is a personal project built while on bench to demonstrate full-stack skills (React + Spring Boot) for future opportunities, including international roles.
+This is a personal project built to demonstrate full-stack skills (React + Spring Boot) for future opportunities, including international roles.
 
 Feel free to fork and extend.
