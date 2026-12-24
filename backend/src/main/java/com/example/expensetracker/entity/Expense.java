@@ -22,6 +22,8 @@ public class Expense {
 
     private String description;
 
+    private String categoryName; 
+
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
 
