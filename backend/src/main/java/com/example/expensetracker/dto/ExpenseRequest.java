@@ -1,5 +1,6 @@
 package com.example.expensetracker.dto;
 
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -16,6 +17,7 @@ public class ExpenseRequest {
 
     @NotNull(message = "Amount is required")
     @Positive(message = "Amount must be positive")
+    @Digits(integer = 10, fraction = 2, message = "Amount can have at most 2 decimal places")
     private BigDecimal amount;
 
     private String category;          // simple text for now (Food, Travel...)

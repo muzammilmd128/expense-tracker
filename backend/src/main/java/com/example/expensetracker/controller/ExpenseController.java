@@ -32,4 +32,16 @@ public class ExpenseController {
         expenseService.deleteExpense(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/group/{groupId}")
+public ResponseEntity<ExpenseResponse> createGroupExpense(
+        @PathVariable Long groupId,
+        @Valid @RequestBody ExpenseRequest request) {
+    return ResponseEntity.ok(expenseService.createGroupExpense(groupId, request));
+}
+
+@GetMapping("/group/{groupId}")
+public ResponseEntity<List<ExpenseResponse>> getGroupExpenses(@PathVariable Long groupId) {
+    return ResponseEntity.ok(expenseService.getGroupExpenses(groupId));
+}
 }

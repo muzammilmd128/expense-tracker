@@ -14,6 +14,7 @@ public class ExpenseResponse {
     private String description;
     private BigDecimal amount;
     private String category;
+    private String paidByName;
     private LocalDate expenseDate;
     private LocalDateTime createdAt;
 }

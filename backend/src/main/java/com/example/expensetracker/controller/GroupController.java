@@ -1,5 +1,6 @@
 package com.example.expensetracker.controller;
 
+import com.example.expensetracker.dto.BalanceResponse;
 import com.example.expensetracker.dto.CreateGroupRequest;
 import com.example.expensetracker.dto.GroupResponse;
 import com.example.expensetracker.dto.JoinGroupRequest;
@@ -31,5 +32,20 @@ public class GroupController {
     @GetMapping
     public ResponseEntity<List<GroupResponse>> getMyGroups() {
         return ResponseEntity.ok(groupService.getMyGroups());
+    }
+
+    @GetMapping("/{id}")
+public ResponseEntity<GroupResponse> getGroup(@PathVariable Long id) {
+    return ResponseEntity.ok(groupService.getGroupById(id));
+}
+
+@GetMapping("/{id}/members")
+public ResponseEntity<List<String>> getMembers(@PathVariable Long id) {
+    return ResponseEntity.ok(groupService.getGroupMembers(id));
+}
+
+    @GetMapping("/{id}/balances")
+    public ResponseEntity<BalanceResponse> getBalances(@PathVariable Long id) {
+        return ResponseEntity.ok(groupService.getBalances(id));
     }
 }

@@ -15,7 +15,7 @@ function Dashboard() {
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <h1 style={{ margin: 0, color: '#2563eb' }}>Expense Tracker</h1>
         <div>
-          <span style={{ marginRight: '1rem' }}>Hi, {user?.fullName}</span>
+          <span style={{ marginRight: '2rem' }}>Hi, {user?.fullName}</span>
           <button
             onClick={handleLogout}
             style={{ padding: '0.5rem 1rem', background: '#ef4444', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}
@@ -26,7 +26,7 @@ function Dashboard() {
       </header>
 
       <div style={{ background: 'white', padding: '1.5rem', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', marginBottom: '1.5rem' }}>
-        <h2 style={{ marginTop: 0 }}>Welcome, {user?.fullName}!</h2>
+        <h2 style={{ marginTop: 0 , color: 'blue'}}>Welcome, {user?.fullName}!</h2>
         <p>Email: {user?.email}</p>
       </div>
 

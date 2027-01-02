@@ -131,18 +131,24 @@ function Groups() {
       ) : (
         <div style={{ display: 'grid', gap: '1rem' }}>
           {groups.map((group) => (
-            <div key={group.id} style={styles.groupCard}>
-              <div>
-                <h4 style={{ margin: '0 0 0.3rem 0' }}>{group.name}</h4>
-                <p style={{ margin: 0, color: '#64748b', fontSize: '0.9rem' }}>
-                  {group.description || 'No description'}
-                </p>
-                <p style={{ margin: '0.4rem 0 0 0', fontSize: '0.85rem' }}>
-                  Members: {group.memberCount} • Code: <strong>{group.inviteCode}</strong>
-                </p>
-              </div>
-            </div>
-          ))}
+  <Link
+    key={group.id}
+    to={`/groups/${group.id}`}
+    style={{ textDecoration: 'none', color: 'inherit' }}
+  >
+    <div style={styles.groupCard}>
+      <div>
+        <h4 style={{ margin: '0 0 0.3rem 0' }}>{group.name}</h4>
+        <p style={{ margin: 0, color: '#64748b', fontSize: '0.9rem' }}>
+          {group.description || 'No description'}
+        </p>
+        <p style={{ margin: '0.4rem 0 0 0', fontSize: '0.85rem' }}>
+          Members: {group.memberCount} • Code: <strong>{group.inviteCode}</strong>
+        </p>
+      </div>
+    </div>
+  </Link>
+))}
         </div>
       )}
     </div>
